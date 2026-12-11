@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Computers Learned to Talk: The Story of Networking</title>
+<meta name="claude:search" content="An illustrated history of computer networking, told as a story. It follows early isolated computers, modems, packet switching, ARPANET, local networks, the Internet Protocol, IP addresses, CIDR and regional internet registries. Simple single-page article with diagrams, aimed at beginners.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+  /* ---------- 1. COLOURS (change these to restyle the whole page) ---------- */
+  :root {
+    --bg: white;
+    --text: black;
+    --muted: rgb(168, 164, 164);
+    --accent: rgb(3, 105, 146);
+    --box: beige;
+    --line: gray;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* Dark mode colours, used when the viewer's device is in dark mode */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181f; --text: #e6eaf0; --muted: #9aa7b8;
+      --accent: #6aa3ff; --box: #1e2530; --line: #323c4b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14181f; --text: #e6eaf0; --muted: #9aa7b8;
+    --accent: #6aa3ff; --box: #1e2530; --line: #323c4b;
+  }
+
+  /* ---------- 2. PAGE BASICS ---------- */
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* One centred column keeps lines easy to read */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* ---------- 3. HEADINGS ---------- */
+  h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-top: 2.4em;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 0.2em;
+  }
+  h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.15rem;
+    margin-top: 1.8em;
+  }
+  .subtitle { color: var(--muted); font-style: italic; margin-top: 0; }
+
+  /* ---------- 4. IMAGES ---------- */
+  figure { margin: 1.6em 0; }
+  img {
+    width: 500px;   /* never wider than the screen */
+    height: 250px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    border-color: silver;
+  }
+  figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 6px; }
+
+  /* ---------- 5. SPECIAL BOXES ---------- */
+  .note {
+    background: var(--box);
+    border-left: 4px solid var(--accent);
+    padding: 10px 16px;
+    margin: 1.4em 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .packets {
+    background: var(--box);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;       /* scrolls sideways inside the box on small phones */
+  }
+
+  /* ---------- 6. TABLES ---------- */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+  th { background: var(--box); font-family: Arial, Helvetica, sans-serif; }
+
+  footer { margin-top: 3em; color: var(--muted); font-size: 0.85rem; text-align: center; }
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>How Computers Learned to Talk</h1>
+<p class="subtitle">A short history of computer networking, from punch cards to IP addresses</p>
+
+<!-- ================= THE 1940s ================= -->
+<h2>The 1940s: Isolated machines</h2>
+
+<p>In the <strong>1940s</strong>, <strong>Arthur</strong> worked in a massive computer room filled with humming, room-sized machines. These early computers were powerful calculators, yet completely isolated. Whenever Arthur needed to send results from his machine to his colleague <strong>Clara</strong> in another building, he had to punch the data onto stacks of paper cards, put them in a box, and physically walk them across the street.</p>
+<center>
+<figure><img src="images/image3.jpg" alt="A stack of punched paper cards in front of an early computer"></figure><figcaption>Punch cards: mannual transformation of data</figcaption>
+<figure><img src="images/image9.jpg" alt="Early modems from the 1970s and 1980s, including an internal modem card"><figcaption>Early modems: the beginning of online communication</figcaption></figure>
+</center>
+<h2>Connecting over telephone wires</h2>
+
+<p>Tired of walking in the rain, Arthur and Clara tried connecting their machines using existing <strong>telephone wires</strong>. Using an early <strong>modem</strong>, Arthur’s computer turned its digital pulses into audible beeps that traveled through the phone line, where Clara’s modem turned the sounds back into data.</p>
+
+<p>It was a strict <strong>one-to-one connection</strong>. While Arthur and Clara were connected, nobody else could use that wire, and if a squirrel chewed through the cable, the entire connection died instantly.</p>
+
+<figure><img src="images/image2.jpg" alt="Diagram: two computers connected one-to-one through modems and a telephone cable"></figure>
+
+<p>Soon, two more coworkers wanted to join in. Arthur tried plugging 2 or 3 separate direct cables into his computer, one for each person, but hit a wall. Every cable required its own expensive <strong>hardware interface card</strong> inside the computer, and Arthur’s machine had to waste its computing power acting like a manual mailman copying data from one wire to another. Connecting just 10 computers directly to each other would require <strong>45 separate cables</strong> crisscrossing the room.</p>
+
+<div class="note">A hardware interface is the physical and electrical boundary, made up of ports, cables, connectors, and circuit boards, that allows a computer’s processor to connect and exchange signals with an external device.</div>
+
+<!-- ================= THE 1960s ================= -->
+<h2>The 1960s: Packet switching</h2>
+
+<p>By the <strong>1960s</strong>, dozens of offices wanted their computers connected at once. At first, they tried using the traditional telephone system, <strong>Circuit Switching</strong>, where a dedicated physical wire was reserved exclusively between two people for their entire session.</p>
+
+<p>One afternoon, an engineer named <strong>David</strong> watched a connection sit completely idle for twenty minutes while his coworker <strong>Elena</strong> paused to think before typing her next command. Meanwhile, ten other people were locked out, waiting for the line to free up.</p>
+
+<p>They were waiting because there was only ONE shared long-distance wire connecting their building to the outside world, and Circuit Switching only allowed one person to use that wire at a time. Laying physical copper telephone wires across hundreds of miles between cities was extraordinarily expensive. An office building couldn’t afford to buy 11 separate cross-country wires (one for Elena and ten for her coworkers). Instead, the entire office shared <strong>a single leased telephone line</strong> going out of the building.</p>
+
+<p>David and Elena realized computers didn’t need a continuous, uninterrupted phone line; they sent data in quick bursts. Instead of reserving one wire exclusively, they opened the wire like a public highway and broke Elena’s message into tiny, numbered envelopes called <strong>packets</strong>. The instant Elena paused to think, the wire was immediately free. During those silent gaps, all ten waiting coworkers slipped their own packets, headed to <strong>completely different destinations across the network</strong>, onto that very same wire back-to-back. Each packet traveled independently along whatever paths were open and reassembled neatly at its own destination.</p>
+
+<p class="packets">[Elena’s Packet 1] -&gt; [Coworker A’s Packet] -&gt; [Coworker B’s Packet] -&gt; [Elena’s Packet 2]</p>
+
+<figure><img src="images/image6.jpg" alt="Diagram of packet switching on early ARPANET, with packets taking different routes between hosts"></figure>
+
+<h2>ARPANET and the IMPs</h2>
+
+<p>To bring packet switching to life on a large scale, builders launched <strong>ARPANET</strong>, the world’s first major packet-switched network. Long before modern commercial routers were invented in <strong>1986</strong>, ARPANET connected distant cities using ruggedized mini-computers placed at every building called <strong>IMPs (Interface Message Processors)</strong>, the true ancestors of modern routers.</p>
+
+<p>Whenever Elena wanted to send a message to David across the country, her main computer didn’t touch the phone lines at all. It simply handed the data to its local IMP.</p>
+
+<figure><img src="images/image10.jpg" alt="An Interface Message Processor, a large cabinet with rows of switches and lights"></figure>
+
+<p>There were no global IP addresses yet. Instead, each network used simple <strong>local coordinates</strong>, essentially a two-part number like <strong>IMP #4, Computer #2</strong>. It worked just like an internal office extension number: it only had meaning inside that single network.</p>
+
+<p>When Elena’s local IMP received her message, it chopped it into packets, stamped <strong>IMP #4, Computer #2</strong> on each one, and used a relay technique called <strong>Store-and-Forward</strong>:</p>
+
+<ol>
+  <li>Each IMP received a packet, temporarily <strong>stored</strong> it in its memory, and checked it for errors.</li>
+  <li>It looked up <strong>IMP #4</strong> in a small internal routing table to see which neighboring IMP was closest.</li>
+  <li>It <strong>forwarded</strong> the packet down that phone line to the next IMP, hopping city by city until David’s local IMP delivered it to <strong>Computer #2</strong>.</li>
+</ol>
+
+<h2>1973: Local Area Networks</h2>
+
+<p>Meanwhile, in <strong>1973</strong>, inside individual buildings, <strong>Sam</strong>, <strong>Priya</strong>, and <strong>Marcus</strong> connected their desk computers onto a single shared office cable, creating <strong>Local Area Networks (LANs)</strong>. Instead of IMPs, their machines used <strong>hardware addresses</strong> burned directly into their network cards and shouted packets onto the shared wire (<strong>broadcasting</strong>).</p>
+
+<div class="note">“Hardware address” refers to a MAC address (Media Access Control address): a permanent serial number stamped onto a computer’s network card at the factory.</div>
+
+<figure><img src="images/image5.jpg" alt="Diagram explaining broadcasting: one sender sends a message to all receivers on a network"></figure>
+
+<p>With just three people, broadcasting worked effortlessly. But when fifty more desks were added to the same shared cable, everyone was shouting packets at the exact same time. Data crashed into each other, packets got lost in the noise, and the office network slowed to a crawl.</p>
+
+<figure><img src="images/image8.jpg" alt="Diagram of two cities, each with computers connected through IMPs and leased phone lines"></figure>
+
+<h2>Why IMPs weren’t enough</h2>
+
+<p>While IMPs worked brilliantly inside ARPANET, four major limitations held the world back from building a true global network:</p>
+
+<ol>
+  <li><strong>Closed Digital Islands:</strong> IMPs only understood ARPANET’s internal language. Meanwhile, <strong>Priya</strong> and <strong>Sam</strong> were working on office <strong>Ethernet</strong> cables (which used permanent factory <strong>hardware/MAC addresses</strong> and shouted messages via <em>broadcasting</em>), while others built <strong>wireless radio</strong> and <strong>satellite</strong> networks. None of these separate networks could talk to each other.</li>
+  <li><strong>Tiny Address Limits:</strong> IMP addresses used only 6 bits, capping the entire network at a maximum of <strong>63 IMPs</strong> (with up to 4 computers each). It could never scale to millions of users.</li>
+  <li><strong>Physical Port Dependency:</strong> A computer’s address was tied to the physical socket its cable was plugged into. Moving a wire changed its address and required manual routing table updates across the network.</li>
+  <li><strong>Heavy, Single-Purpose Hardware:</strong> IMPs were expensive, refrigerator-sized machines built for one protocol, unlike the compact, multi-protocol <strong>routers</strong> that emerged by 1986.</li>
+</ol>
+
+<!-- ================= THE ISLANDS ================= -->
+<h2>The late 1970s: Digital islands</h2>
+
+<p>By the late 1970s, networks were popping up everywhere, and that created an unexpected problem.</p>
+
+<ul>
+  <li><strong>Priya</strong> was working on a cable-based office network.</li>
+  <li><strong>Sam</strong> had moved to an island outpost connected by a wireless <strong>radio network</strong>.</li>
+  <li><strong>Elena</strong> was managing a long-distance <strong>satellite network</strong> across the ocean.</li>
+</ul>
+
+<p>One day, Priya tried to send a report to Sam and hit a brick wall. Every network had invented its own private rules, packet sizes, and local naming system. Priya’s cable network had no idea how to address a computer floating on Sam’s radio network. Instead of one big network, the world had built dozens of isolated <strong>digital islands</strong> that couldn’t speak the same language.</p>
+
+<p><strong>(1981–1982):</strong> To unite these islands, builders agreed on one universal rulebook: the <strong>Internet Protocol (IP)</strong>. By giving every machine, whether on cable, radio, or satellite, a universal 4-part numerical address and placing smart traffic directors (<strong>routers</strong>) between the networks, packets could finally hop seamlessly from Priya’s cable, across Elena’s satellite, straight to Sam’s radio outpost.</p>
+
+<p>By the end of <strong>1982</strong>, the era of isolated islands was over. On <strong>January 1, 1983</strong>, the unified IP system was officially switched on, setting the stage for the global internet we use today.</p>
+
+<!-- ================= IP ================= -->
+<h2>Building bridges: the Internet Protocol</h2>
+
+<p>Imagine a world where every country has its own post office, but none of them can send mail to each other. Each uses a different address format, different envelopes, different rules.</p>
+
+<p>Computer networks in the early 1970s were like that. ARPANET connected a few universities, but separate networks were appearing too: radio networks, satellite networks, and local networks. Each was an island. A computer on one could not talk to a computer on another.</p>
+
+<p>Two engineers, <strong>Vint Cerf</strong> and <strong>Bob Kahn</strong>, asked a simple question: <em>what if we don’t try to change the islands, and instead build bridges between them?</em></p>
+
+<p>Their answer was a universal addressing and delivery system that every network would agree to follow. Like international postal rules, it doesn’t care how the mail travels inside a country, only that the <strong>address on the envelope</strong> follows a standard format. They called the result the <strong>Internet Protocol (IP)</strong>, and the address on each envelope the <strong>IP address</strong>.</p>
+
+<h3>What an IP address looks like</h3>
+
+<p>An IPv4 address is 32 bits, written as four numbers: <strong>192.168.1.10</strong>. It has two parts, just like a postal address:</p>
+
+<ul>
+  <li><strong>Network part</strong> is like the city and street. It tells routers which network to deliver to.</li>
+  <li><strong>Host part</strong> is like the house number. It identifies which computer inside that network.</li>
+</ul>
+
+<p>Routers (the “post offices” of the internet) only need to read the network part to push a packet in the right direction. They don’t need to know every computer on Earth.</p>
+
+<h3>Who keeps track? Jon Postel and IANA</h3>
+
+<p>If every address must be unique, someone has to keep track. That person was <strong>Jon Postel</strong> at the University of Southern California. When a university or company joined the network, they asked Postel, and he assigned them a block of numbers and wrote it in a public list. Informal, but it worked. This role grew into <strong>IANA</strong> (Internet Assigned Numbers Authority).</p>
+
+<figure><img src="images/image7.jpg" alt="Diagram of packet radio, ARPANET and satellite networks connected by gateways, with Jon Postel keeping the number list"></figure>
+
+<p><em>IANA</em> is a record keeper, not a network or an internet police force. It doesn’t run the internet’s cables or routers, and it doesn’t control what you can do online. Its job is coordination: making sure the numbers and names everyone depends on stay unique and consistent worldwide.</p>
+
+<!-- ================= GROWING PAINS ================= -->
+<h2>Growing pains in the 1980s and 1990s</h2>
+
+<p>By the late 1980s and early 1990s, the internet had stopped being a research experiment. Universities, companies, and governments were joining fast, and the address system built for a few hundred networks was strained in two separate ways.</p>
+
+<h3>Problem 1: Addresses were being wasted</h3>
+
+<p>Every organization received one of three fixed block sizes:</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Class</th><th>Usable networks</th><th>Computers per network</th></tr>
+  <tr><td>A</td><td>126</td><td>about 16.7 million</td></tr>
+  <tr><td>B</td><td>16,384</td><td>65,534</td></tr>
+  <tr><td>C</td><td>about 2 million</td><td>254</td></tr>
+</table>
+</div>
+
+<p>The sizes jump from “small” to “huge” with nothing sensible in between. Take a company with 300 computers. A Class C block (254) is too small, so it gets a Class B (65,534), leaving about 65,000 addresses unused. That’s more than 99% wasted, and no one else could use those addresses. Class B was the popular choice for mid-sized organizations, and by the early 1990s projections showed the Class B space running out within a few years.</p>
+
+<h3>Problem 2: Routing tables were exploding</h3>
+
+<p>Every router on the internet keeps a table listing which direction to send traffic for each network. One network means one entry.</p>
+
+<p>The obvious workaround for the wasted-Class-B problem was to hand a 1,000-computer company four Class C blocks instead. That saved addresses, but each Class C counted as a separate network, so every router in the world needed four entries instead of one. Routers of that era had limited memory, and the global table was growing faster than hardware could keep up. So the internet was heading into a squeeze from both sides: run out of addresses, or run out of router memory.</p>
+
+<h3>Stopgaps along the way</h3>
+
+<ul>
+  <li><strong>Subnetting (1985):</strong> let an organization split its one big block into smaller internal networks. This helped organizations manage their own space but did nothing about how blocks were handed out.</li>
+  <li><strong>Early thinking about a new protocol:</strong> engineers began designing a successor to IPv4 in the early 1990s, which eventually became IPv6.</li>
+</ul>
+
+<p>None of these fixed the core problem quickly enough, so the community changed how IPv4 itself worked.</p>
+
+<!-- ================= CIDR ================= -->
+<h2>The fix: CIDR</h2>
+
+<p><strong>CIDR (Classless Inter-Domain Routing)</strong> made two changes.</p>
+
+<p><strong>First, it removed the fixed classes.</strong> The boundary between network and host can now fall at any bit position, written as a slash number. /22 means “the first 22 bits are the network,” leaving 10 bits for hosts: 2<sup>10</sup> = 1,024 addresses, of which 1,022 are usable. Our 300-computer company can now get a /23 (510 usable addresses), with room to grow and almost nothing wasted.</p>
+
+<p><strong>Second, it let routers combine routes.</strong> This is the part that fixed the routing table problem, shown below. Here is that idea as a picture: an ISP owns four neighboring networks.</p>
+
+<figure><img src="images/image4.jpg" alt="Diagram: an ISP router owning 192.24.0.0/22 and four customer networks, A to D"></figure>
+
+<p>The ISP owns one block, <strong>192.24.0.0/22</strong>, which covers every address from 192.24.0.0 to 192.24.3.255. It carves that block into four /24 networks and gives one to each customer.</p>
+
+<ul>
+  <li>Without CIDR, a router on the other side of the world needed four entries, one per customer.</li>
+  <li>With CIDR, that router only needs to know “anything starting with these first 22 bits goes toward this ISP.” One entry covers all four customers. The ISP’s own router handles the final split.</li>
+</ul>
+
+<p>This is called <strong>route aggregation</strong>, and it works only when addresses are handed out in neat, adjacent blocks by the ISP that will carry the traffic. That requirement shaped the next part of the story.</p>
+
+<div class="note">When a router has several matching entries (say, one broad /16 and one specific /24), it picks the most specific match, meaning the <strong>longest prefix</strong>. That rule still governs routing today.</div>
+
+<!-- ================= RIRs ================= -->
+<h2>The second fix: Regional Internet Registries</h2>
+
+<p>CIDR changed how blocks were sized, but someone still had to hand them out fairly and in aggregatable chunks. One small team at USC (Postel’s IANA) could not serve a rapidly growing world. So allocation was split by region:</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Registry</th><th>Region</th><th>Founded</th></tr>
+  <tr><td>RIPE NCC</td><td>Europe, Middle East, parts of Central Asia</td><td>1992</td></tr>
+  <tr><td>APNIC</td><td>Asia-Pacific (this includes India)</td><td>1993</td></tr>
+  <tr><td>ARIN</td><td>North America</td><td>1997</td></tr>
+  <tr><td>LACNIC</td><td>Latin America and the Caribbean</td><td>2002</td></tr>
+  <tr><td>AFRINIC</td><td>Africa</td><td>2004</td></tr>
+</table>
+</div>
+
+<p>Before ARIN existed, US allocations were handled by a separate service (the InterNIC). The principles were agreed across the registries:</p>
+
+<ul>
+  <li><strong>Allocate by need.</strong> Show how many addresses you really use and plan to use, instead of taking a big block “just in case.”</li>
+  <li><strong>Allocate in aggregatable blocks.</strong> ISPs receive large contiguous blocks and give out pieces of them, so the outside world sees one route per ISP rather than one per customer.</li>
+</ul>
+
+<figure><img src="images/image1.jpg" alt="Diagram comparing address sizes: early IP, Class A, B and C, and CIDR with flexible network and host parts"></figure>
+
+<h2>The result</h2>
+
+<p>These changes bought the internet roughly two extra decades of life. CIDR turned the Class B shortage into a manageable problem and slowed the routing table’s growth. Later tools such as NAT (mid-1990s) stretched IPv4 even further by letting many devices share one public address.</p>
+
+<p>But the 32-bit address space is still finite. IANA gave out its last free blocks to the regional registries in February 2011, and APNIC, the registry for India and the Asia-Pacific region, ran out of its freely available addresses in April 2011. That’s why <strong>IPv6</strong>, with its 128-bit addresses, is the long-term answer.</p>
+
+<footer>The end</footer>
+
+</main>
+</body>
+</html>
